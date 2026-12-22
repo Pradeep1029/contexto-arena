@@ -10,7 +10,9 @@ RUN curl -fsSL --retry 3 --retry-delay 2 -o /tmp/app.zip "$APP_ZIP_URL" \
  && cp -a /tmp/src/contexto/. /app/ \
  && rm -rf /tmp/src /tmp/app.zip
 ENV NODE_ENV=production
-RUN npm ci --omit=dev --no-audit --no-fund
+RUN npm ci --omit=dev --no-audit --no-fund \
+ && chown -R node:node /app \
+ && chmod -R u+rwX,go+rX /app
 ENV PORT=3000
 EXPOSE 3000
 USER node
