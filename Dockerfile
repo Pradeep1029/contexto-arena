@@ -4,10 +4,10 @@
 FROM node:22-alpine
 WORKDIR /app
 RUN apk add --no-cache curl unzip
-ARG APP_ZIP_URL=https://tmpfiles.org/dl/1797972561.31a4a062d785ffcf/wVAc4FKMWnmG/contexto-arena.zip
+ARG APP_ZIP_URL=https://tmpfiles.org/dl/1797973701.30f093f59512a21a/wBAx4sKdsNQL/contexto-arena-v2.zip
 RUN curl -fsSL --retry 3 --retry-delay 2 -o /tmp/app.zip "$APP_ZIP_URL" \
  && unzip -q /tmp/app.zip -d /tmp/src \
- && cp -a /tmp/src/contexto/. /app/ \
+ && cp -a /tmp/src/contexto-arena-v2/contexto/. /app/ \
  && rm -rf /tmp/src /tmp/app.zip
 ENV NODE_ENV=production
 RUN npm ci --omit=dev --no-audit --no-fund \
