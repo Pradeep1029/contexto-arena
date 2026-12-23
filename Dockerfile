@@ -1,13 +1,14 @@
 # Contexto Arena — production image built from the prebuilt game bundle.
 # The app (server + src + public + prebuilt word vectors for 11 languages) is
 # fetched as a zip, unpacked, and only the runtime dependency (ws) is installed.
+# V4: solo = classic Contexto (one untimed word, unlimited guesses, new word button).
 FROM node:22-alpine
 WORKDIR /app
 RUN apk add --no-cache curl unzip
-ARG APP_ZIP_URL=https://tmpfiles.org/dl/1798010564.77973203b8cead98/w4AZ4casujN3/contexto-arena-v3.zip
+ARG APP_ZIP_URL=https://tmpfiles.org/dl/1798011218.6eb47155642e013e/wOAj4VaJpcBk/contexto-arena-v4.zip
 RUN curl -fsSL --retry 3 --retry-delay 2 -o /tmp/app.zip "$APP_ZIP_URL" \
  && unzip -q /tmp/app.zip -d /tmp/src \
- && cp -a /tmp/src/contexto-arena-v3/. /app/ \
+ && cp -a /tmp/src/contexto-arena-v4/. /app/ \
  && rm -rf /tmp/src /tmp/app.zip
 ENV NODE_ENV=production
 RUN npm ci --omit=dev --no-audit --no-fund \
